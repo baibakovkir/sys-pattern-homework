@@ -1,0 +1,54 @@
+version: "3.8"
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: baibakov_kd-netology-prometheus
+    restart: unless-stopped
+    depends_on:
+      - pushgateway
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - monitoring
+
+  pushgateway:
+    image: prom/pushgateway:v1.11.1
+    container_name: baibakov_kd-netology-pushgateway
+    restart: unless-stopped
+    ports:
+      - "9091:9091"
+    networks:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana:12.1.1
+    container_name: baibakov_kd-netology-grafana
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    ports:
+      - "80:3000"
+    environment:
+      GF_PATHS_CONFIG: /etc/grafana/custom.ini
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/custom.ini:/etc/grafana/custom.ini:ro
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    networks:
+      - monitoring
+
+volumes:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  monitoring:
+    name: baibakov_kd-my-netology-hw
+    ipam:
+      config:
+        - subnet: 10.5.0.0/16

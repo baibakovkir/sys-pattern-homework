@@ -1,0 +1,18 @@
+{
+  "uid": "netology",
+  "title": "Netology homework",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {"from": "now-15m", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "title": "baibakov_kd",
+      "type": "timeseries",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 9, "w": 24, "x": 0, "y": 0},
+      "targets": [{"refId": "A", "expr": "baibakov_kd"}]
+    }
+  ]
+}
